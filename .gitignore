@@ -1,3 +1,6 @@
+.settings/
+.vscode/
+.clangd
 build/
 CMakeLists.txt.user
 CMakeCache.txt

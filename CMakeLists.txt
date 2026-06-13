@@ -44,16 +44,21 @@ target_link_directories(${CMAKE_PROJECT_NAME} PRIVATE
 
 # Add sources to executable
 file(GLOB_RECURSE APP_SOURCES CONFIGURE_DEPENDS ${CMAKE_SOURCE_DIR}/App/Src/*.c)
+file(GLOB OLED_SOURCES CONFIGURE_DEPENDS ${CMAKE_SOURCE_DIR}/Lib/OLED/Src/*.c)
+file(GLOB SSD1306_SOURCES CONFIGURE_DEPENDS ${CMAKE_SOURCE_DIR}/Lib/SSD1306/Src/*.c)
 target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     # Add user sources here
     ${APP_SOURCES}
+    ${OLED_SOURCES}
+    ${SSD1306_SOURCES}
 )
 
 # Add include paths
 target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
     # Add user defined include paths
-    App/Inc
     ${CMAKE_SOURCE_DIR}/App/Inc
+    ${CMAKE_SOURCE_DIR}/Lib/OLED/Inc
+    ${CMAKE_SOURCE_DIR}/Lib/SSD1306/Inc
 )
 
 # Add project symbols (macros)
