@@ -1,0 +1,40 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "cortex-debug",
+            "request": "launch",
+            "name": "STM32 Debug (STM32F103C8TX)",
+            "servertype": "openocd",
+            "cwd": "${workspaceFolder}",
+            "executable": "d:\\Project\\Zirconia-Sensor-Simulation\\build\\Debug\\Zirconia-Sensor-Simulation.elf",
+            "device": "STM32F103C8TX",
+            "configFiles": [
+                "interface/cmsis-dap.cfg",
+                "target/stm32f1x.cfg"
+            ],
+            "gdbPath": "C:\\Program Files\\Arm\\GNU Toolchain mingw-w64-x86_64-arm-none-eabi\\bin\\arm-none-eabi-gdb.exe",
+            "runToEntryPoint": "main",
+            "showDevDebugOutput": "parsed",
+            "armToolchainPath": "C:\\Program Files\\Arm\\GNU Toolchain mingw-w64-x86_64-arm-none-eabi\\bin",
+            "liveWatch": {
+                "enabled": true,
+                "samplesPerSecond": 4
+            },
+            "overrideLaunchCommands": [
+                "monitor reset init",
+                "monitor flash write_image erase \"d:/Project/Zirconia-Sensor-Simulation/build/Debug/Zirconia-Sensor-Simulation.elf\"",
+                "monitor reset halt",
+                "monitor arm semihosting enable"
+            ],
+            "overrideRestartCommands": [
+                "monitor reset halt"
+            ],
+            "serverpath": "c:\\Users\\yitbai\\AppData\\Roaming\\Code\\User\\globalStorage\\xufeng.stm32-dev-tools\\tools\\openocd\\bin\\openocd.exe",
+            "searchDir": [
+                "c:\\Users\\yitbai\\AppData\\Roaming\\Code\\User\\globalStorage\\xufeng.stm32-dev-tools\\tools\\openocd\\openocd\\scripts"
+            ],
+            "svdFile": "c:\\Users\\yitbai\\AppData\\Roaming\\Code\\User\\globalStorage\\xufeng.stm32-dev-tools\\svd\\STM32F103xx.svd"
+        }
+    ]
+}
