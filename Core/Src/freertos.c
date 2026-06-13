@@ -27,6 +27,7 @@
 /* USER CODE BEGIN Includes */
 #include "stdio.h"
 #include "debug_uart.h"
+#include "oled_display.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -97,6 +98,13 @@ void MX_FREERTOS_Init(void) {
 
   /* USER CODE BEGIN RTOS_THREADS */
   /* add threads, ... */
+  tempQueueHandle = osMessageQueueNew(4, sizeof(float), NULL);
+  currQueueHandle = osMessageQueueNew(4, sizeof(float), NULL);
+  osThreadNew(OLED_DisplayTask, NULL, &(osThreadAttr_t){
+    .name = "OLED_Display",
+    .stack_size = 256 * 4,
+    .priority = (osPriority_t) osPriorityNormal,
+  });
   /* USER CODE END RTOS_THREADS */
 
   /* USER CODE BEGIN RTOS_EVENTS */

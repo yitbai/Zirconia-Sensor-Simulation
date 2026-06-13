@@ -52,3 +52,11 @@ I2C 通道：I2C2
 |`OLED_NewFrame()`|绘制新一帧|
 |`OLED_DrawXXX()`|绘制到显存|
 |`OLED_ShowFrame()`|显存输出到屏幕|
+
+使用方式：在其他任务中调用以下代码发送数据即可触发显示刷新：
+```c
+float temp = 25.6f;
+osMessageQueuePut(tempQueueHandle, &temp, 0, 0);
+float curr = 1.23f;
+osMessageQueuePut(currQueueHandle, &curr, 0, 0);
+```
