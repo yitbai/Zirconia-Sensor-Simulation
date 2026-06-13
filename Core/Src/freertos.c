@@ -28,6 +28,7 @@
 #include "stdio.h"
 #include "debug_uart.h"
 #include "oled_display.h"
+#include "ads1115_sim.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -59,7 +60,7 @@ const osThreadAttr_t defaultTask_attributes = {
 
 /* Private function prototypes -----------------------------------------------*/
 /* USER CODE BEGIN FunctionPrototypes */
-
+void ADS1115_SimTask(void *argument);
 /* USER CODE END FunctionPrototypes */
 
 void StartDefaultTask(void *argument);
@@ -105,6 +106,11 @@ void MX_FREERTOS_Init(void) {
     .stack_size = 256 * 4,
     .priority = (osPriority_t) osPriorityNormal,
   });
+  osThreadNew(ADS1115_SimTask, NULL, &(osThreadAttr_t){
+    .name = "ADS1115_Sim",
+    .stack_size = 128 * 4,
+    .priority = (osPriority_t) osPriorityBelowNormal,
+  });
   /* USER CODE END RTOS_THREADS */
 
   /* USER CODE BEGIN RTOS_EVENTS */
@@ -133,6 +139,19 @@ void StartDefaultTask(void *argument)
 
 /* Private application code --------------------------------------------------*/
 /* USER CODE BEGIN Application */
+#include "ads1115_sim.h"
 
+void ADS1115_SimTask(void *argument)
+{
+  (void)argument;
+  int16_t counter = 0;
+  for (;;)
+  {
+    ADS1115_Sim_SetConversionRaw(0, counter);
+    counter += 100;
+    if (counter > 20000) counter = -20000;
+    osDelay(500);
+  }
+}
 /* USER CODE END Application */
 
