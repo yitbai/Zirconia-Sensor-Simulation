@@ -53,6 +53,11 @@ I2C 通道：I2C2
 |`OLED_DrawXXX()`|绘制到显存|
 |`OLED_ShowFrame()`|显存输出到屏幕|
 
+在 gcc-arm-none-eabi.cmake 添加以下内容：
+```
+set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -u _printf_float")
+```
+
 使用方式：在其他任务中调用以下代码发送数据即可触发显示刷新：
 ```c
 float temp = 25.6f;
